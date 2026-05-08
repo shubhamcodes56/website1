@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OBSIDIAN LUXE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=Noto+Serif:wght@500;600;700&amp;family=Space+Grotesk:wght@600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#757575",
+                    "outline-variant": "#4c4546",
+                    "inverse-primary": "#5e5e5e",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#393939",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#622599",
+                    "on-primary": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-secondary-fixed": "#2c0050",
+                    "on-tertiary": "#232479",
+                    "surface-container-highest": "#353535",
+                    "background": "#000000",
+                    "on-tertiary-fixed": "#0a0565",
+                    "primary-container": "#000000",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface": "#131313",
+                    "on-primary-fixed": "#1b1b1b",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "surface-tint": "#c6c6c6",
+                    "secondary-fixed": "#f0dbff",
+                    "secondary-container": "#622599",
+                    "secondary": "#ddb7ff",
+                    "surface-container-high": "#2a2a2a",
+                    "on-surface-variant": "#cfc4c5",
+                    "tertiary": "#c0c1ff",
+                    "outline": "#988e90",
+                    "surface-variant": "#353535",
+                    "on-secondary": "#4a0080",
+                    "primary-fixed": "#e2e2e2",
+                    "on-secondary-container": "#d1a1ff",
+                    "surface-container": "#1f1f1f",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-background": "#e2e2e2",
+                    "tertiary-container": "#000000",
+                    "primary": "#c6c6c6",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-fixed-variant": "#3b3d90",
+                    "surface-dim": "#131313",
+                    "inverse-surface": "#e2e2e2",
+                    "on-tertiary-container": "#6a6dc3",
+                    "on-error": "#690005",
+                    "surface-container-low": "#1b1b1b",
+                    "inverse-on-surface": "#303030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "stack-md": "32px",
+                    "stack-sm": "16px",
+                    "margin-edge": "64px",
+                    "unit": "8px",
+                    "stack-lg": "80px"
+            },
+            "fontFamily": {
+                    "body-premium": [
+                            "Inter"
+                    ],
+                    "body-meta": [
+                            "Inter"
+                    ],
+                    "h1-luxury": [
+                            "Noto Serif"
+                    ],
+                    "display-hero": [
+                            "Noto Serif"
+                    ],
+                    "label-caps": [
+                            "Space Grotesk"
+                    ],
+                    "h2-subheading": [
+                            "Noto Serif"
+                    ]
+            },
+            "fontSize": {
+                    "body-premium": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-meta": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "h1-luxury": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-hero": [
+                            "72px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.15em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "h2-subheading": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: theme('colors.on-background');
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        
+        /* Utility for grain texture overlays */
+        .bg-grain {
+            position: relative;
+        }
+        .bg-grain::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: overlay;
+        }
+
+        .water-glass {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(40px);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-left: 1px solid rgba(255,255,255,0.1);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.1), 0 20px 40px -10px rgba(0,0,0,0.8);
+        }
+
+        .skeuo-button {
+            background: linear-gradient(180deg, #191970 0%, #000000 100%);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.3), inset 0 -2px 0 0 rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.5);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .skeuo-button:hover {
+            background: linear-gradient(180deg, #2a2a90 0%, #000000 100%);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.4), inset 0 -2px 0 0 rgba(0,0,0,0.6), 0 15px 25px rgba(0,0,0,0.6);
+            transform: translateY(-2px);
+        }
+
+        .skeuo-button:active {
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.8), 0 2px 5px rgba(0,0,0,0.3);
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .glow-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(98, 37, 153, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .reveal-delay-2 { transition-delay: 0.4s; }
+        .reveal-delay-3 { transition-delay: 0.6s; }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9) translateY(30px);
+            transition: all 1.2s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Progress Dots */
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .progress-dot.active {
+            background-color: theme('colors.secondary');
+            transform: scale(1.5);
+            box-shadow: 0 0 10px theme('colors.secondary');
+        }
+
+        .progress-dot::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            bottom: -10px;
+            left: -10px;
+            right: -10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-secondary selection:text-surface-container-lowest relative">
+<!-- Sticky Progress Indicator -->
+<div class="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4 hidden md:flex">
+<a class="progress-dot active" data-target="hero" href="#hero"></a>
+<a class="progress-dot" data-target="innovations" href="#innovations"></a>
+<a class="progress-dot" data-target="atelier" href="#atelier"></a>
+</div>
+<!-- Shared Component: TopNavBar -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] rounded-full bg-surface/80 backdrop-blur-2xl border-t border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] shadow-2xl shadow-black/50 z-50">
+<div class="flex justify-between items-center px-10 py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-display-hero text-h2-subheading tracking-tighter text-on-surface" href="#">OBSIDIAN</a>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out" href="#">Collections</a>
+<a class="font-label-caps text-label-caps text-primary font-bold border-b-2 border-secondary hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out" href="#">Atelier</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out" href="#">Heritage</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out" href="#">Membership</a>
+</div>
+<div class="flex items-center gap-6 text-primary">
+<button class="hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+</button>
+<button class="hover:scale-105 hover:text-secondary transition-all duration-300 active:scale-95 duration-150 ease-in-out flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="scroll-frame relative min-h-screen flex items-center justify-center px-margin-edge pt-32 overflow-hidden bg-[#000000]" id="hero">
+<!-- Background Glows -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/4 left-1/4 w-[800px] h-[800px] glow-gradient rounded-full blur-[100px] opacity-70"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-secondary-container/20 rounded-full blur-[120px] opacity-50 mix-blend-screen"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="col-span-1 lg:col-span-6 flex flex-col items-start justify-center space-y-stack-md text-left z-20 reveal active">
+<div class="inline-block px-4 py-1.5 rounded-full water-glass border border-white/10 font-label-caps text-label-caps text-secondary tracking-[0.2em] mb-4">
+                    THE APEX OF CRAFT
+                </div>
+<h1 class="font-display-hero text-display-hero text-on-surface drop-shadow-2xl">
+                    Define Your <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-tertiary">Aura.</span>
+</h1>
+<p class="font-body-premium text-body-premium text-on-surface-variant max-w-xl">
+                    The intersection of fluid design and absolute precision. Discover pieces engineered for eternity, wrapped in obsidian and frozen light.
+                </p>
+<button class="skeuo-button px-10 py-5 rounded-[24px] font-label-caps text-label-caps text-on-surface tracking-widest uppercase flex items-center gap-3 mt-4">
+                    Shop Collection
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="col-span-1 lg:col-span-6 relative h-[614px] min-h-[500px] w-full mt-16 lg:mt-0 z-10 perspective-[1000px] reveal-scale active">
+<!-- Watermorphism Overlays -->
+<div class="absolute inset-0 water-glass rounded-[40px] transform rotate-y-[-10deg] rotate-x-[5deg] scale-95 opacity-80 pointer-events-none"></div>
+<div class="absolute inset-4 rounded-[32px] overflow-hidden shadow-2xl bg-[#000000]">
+<img alt="Obsidian Luxury Watch" class="w-full h-full object-cover mix-blend-luminosity opacity-80" data-alt="A highly detailed, ultra-realistic close-up of a futuristic luxury watch resting on a glossy black obsidian surface. The lighting is moody and dramatic, with soft, deep violet and midnight blue neon accents reflecting off the watch's metallic and crystalline facets. The setting exudes an ultra-premium, dark-mode aesthetic with a flawless, watermorphic depth. The mood is sophisticated, technical, and unapologetically expensive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYBestDNDvVifFK_kJEprlisaN19_DEDASFlUo7FHVGhLbHszG6h_-ONL9xlrhCLG91vrOP28QLLba_wBenvRJBBddV-3n5vHvmqHzkeAyg30T1corx4lIpMclr0o7v6YNx5K-ZmbNROMg0R7ounMCwD2TvwuJGswUQjYy7djuO9tyyJ6796LgoFRQUm7yvE2WSRcKucrgIqb1-5a0NfopoRV21i28EgOWQht9wxOUiZElp3c983h1nEQ1VarVK2k_ritDEjkgOXDR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Section: Flagship Innovations -->
+<section class="scroll-frame min-h-screen flex items-center justify-center py-stack-lg px-margin-edge relative z-20 bg-[#000000] bg-grain" id="innovations">
+<div class="max-w-container-max mx-auto w-full">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-h1-luxury text-h1-luxury text-on-surface mb-stack-sm">Flagship Innovations</h2>
+<p class="font-body-premium text-body-premium text-on-surface-variant max-w-2xl mx-auto">Masterpieces born from the void. Engineered to refract perfection.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="relative group rounded-[32px] bg-[#000000] overflow-hidden water-glass p-1 reveal reveal-delay-1">
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="h-[400px] w-full rounded-[28px] overflow-hidden relative">
+<img alt="Obsidian Shard" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A pristine, high-end piece of abstract geometric jewelry shaped like a sharp obsidian shard. It is displayed inside a sleek, dark-mode vitrine. The scene is lit with clinical precision, featuring sharp white highlights against a deep black void, emphasizing the 'Pure Dark' luxury aesthetic. The overall mood is mysterious and avant-garde." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0994SpWPGMKGG8m7yHMNs6Urz4yAFW8bI6r_8v3e9-Ve__71oK-91OKlMu6S3Lpc_6KlJ8v32cMNhwjlwHgpbs1xeFP4eNrmLrMnqeyhWbEIP9BA_AokpjgGQyI9kijTUfGVyOWwYg0L55zOawP5DiOk41819jkvd2vSHb4oCYUrFLrl5FNvZYv41XHAQLbzS_mAS7FR0UD0Woj25j1fxfmaofON53SAVMXn9V6sRUvDQHowoYlYWX4qPdaL0TJE9LiVsxUTw6moQ"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+<div class="font-label-caps text-label-caps text-secondary mb-2">001</div>
+<h3 class="font-h2-subheading text-h2-subheading text-on-surface mb-2">The Monolith</h3>
+<p class="font-body-meta text-body-meta text-on-surface-variant">Carved from singular density.</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative group rounded-[32px] bg-[#000000] overflow-hidden water-glass p-1 transform md:-translate-y-8 reveal reveal-delay-2">
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="h-[400px] w-full rounded-[28px] overflow-hidden relative">
+<img alt="Matte Mechanism" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="An ultra-luxury matte black mechanical object, reminiscent of advanced horology or a high-tech compass. It rests on a frozen-glass surface with soft, blurred reflections underneath. Subtle accents of deep violet glow from within the mechanism. The style is neobrutalist meets watermorphism, set entirely within a dark-mode, high-net-worth aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArnIuSeYl7w1Z9-SPOdozE-n75b0kHz87gHDnk4k5V5Ojm8-fGzsRfhorfMrLbxmF_6vO_jWv1We6TBd-Y47W0J76hllQewLUN5_eTBd7ePpDIUYaqZ9syxcHVQ0-bU8kRi7OJLqZxaLX4sJ-moJylQEH5BMbZvkMu1I3TMCaTSCDAxF1_MWR8oHrFtcKY5jl0u_ecrK_xOLWWeKPTuF1HtKeqetf45_RxX1wOCC80zAwQtLiFq9hiR7c_EFZ55Q-_BSHCsuA1ivtf"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+<div class="font-label-caps text-label-caps text-secondary mb-2">002</div>
+<h3 class="font-h2-subheading text-h2-subheading text-on-surface mb-2">Aether Dial</h3>
+<p class="font-body-meta text-body-meta text-on-surface-variant">Precision unbound by time.</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative group rounded-[32px] bg-[#000000] overflow-hidden water-glass p-1 reveal reveal-delay-3">
+<div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="h-[400px] w-full rounded-[28px] overflow-hidden relative">
+<img alt="Obsidian Artifact" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A sleek, futuristic sneaker or piece of high-tech dark apparel, presented as an artifact of luxury. The background is a stark black void with subtle grain textures. A faint, organic reflection pools beneath the object, simulating a liquid obsidian floor. The lighting highlights the tactile depth and premium materials of the item." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGvUp6wQaAInU4mM8EQ1HKJDrIdG_aG3uT1C2vJH8eID0-0i_E0soL5-VdjNjZAV-jPNIqShXjZ8sMADtc4wCUmEdtjkO9TLkK856uNpYnMoe0YMb4Wpr0ahZNOWC-on3YFqDoule57jsrP8foCqOPe5euhwDSUpKVcT_nlaZ62rZQC9A141Hj1vwBGEHr_V9RK0sThCa2aluYGCXULKnFbZDrPoIih2O7D56w43C34DDRy6WViNKjUVom-4kMsuazQgQNUkWoBmq8"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+<div class="font-label-caps text-label-caps text-secondary mb-2">003</div>
+<h3 class="font-h2-subheading text-h2-subheading text-on-surface mb-2">Void Walker</h3>
+<p class="font-body-meta text-body-meta text-on-surface-variant">Step into the absolute.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Gallery (Atelier) -->
+<section class="scroll-frame min-h-screen flex flex-col justify-center py-stack-lg relative z-20 bg-[#000000] overflow-hidden" id="atelier">
+<div class="w-full">
+<div class="px-margin-edge max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between mb-stack-md reveal">
+<div>
+<h2 class="font-h1-luxury text-h1-luxury text-on-surface">The Atelier</h2>
+<p class="font-body-premium text-body-premium text-on-surface-variant mt-2">Where raw elements meet master craftsmanship.</p>
+</div>
+<div class="mt-4 md:mt-0 flex gap-4">
+<button class="w-12 h-12 rounded-full water-glass flex items-center justify-center text-on-surface hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="w-12 h-12 rounded-full water-glass flex items-center justify-center text-on-surface hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex gap-8 px-margin-edge overflow-x-auto pb-12 snap-x snap-mandatory hide-scrollbar reveal reveal-delay-1">
+<div class="min-w-[80vw] md:min-w-[600px] h-[500px] snap-center relative rounded-[40px] overflow-hidden water-glass group cursor-none">
+<img alt="Atelier Craft" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-1000 group-hover:scale-105" data-alt="A macro shot of a master artisan's hands working on a tiny, intricate metallic mechanism. The scene is bathed in deep shadows with a single, dramatic spotlight illuminating the workspace. The surrounding tools look like futuristic surgical instruments. The image perfectly captures the essence of ultra-premium craftsmanship in a dark, moody environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5AtQi4wknwyhUQjwWflX9onLs9PwlnuRzHevPJ8194Y5bNUGjL8adKd6h6zsxjSh7qfEP4_5GCGK_HzoeAjBu1XRIp-eU0OdtOS6Hd_BKnlNYkq2or_IDQx4MQIgOOjoQqJ5tlPdn6e33zKfQQPjzIRfNTa4KSVcQ7bizkCKn_mDl8MP-MHpowz2nX4BOBI9cBzTcZGxd9JVqrueyn4ylF0Xgcn_sgQ6Sx_0TBRPCGeEPIvjk8eKhvX9mSXyzj4FH-eYcmWyMav2L"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent p-12 flex flex-col justify-end">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-widest border-l-2 border-secondary pl-4">PROCESS 01</div>
+<h3 class="font-h2-subheading text-h2-subheading text-on-surface">Forged in Silence</h3>
+</div>
+</div>
+<div class="min-w-[80vw] md:min-w-[600px] h-[500px] snap-center relative rounded-[40px] overflow-hidden water-glass group cursor-none">
+<img alt="Atelier Materials" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-1000 group-hover:scale-105" data-alt="A flawless sheet of dark, smoked glass with subtle liquid-like ripples across its surface. Abstract, geometric metallic forms are suspended slightly above it, casting soft inner-glow shadows. The color palette is strictly deep blacks, charcoal, and pristine white highlights, evoking a sense of frozen water and modern luxury design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbocKgq9sQkRyxuSAlhRATZXaPWOvb81SUi2-qsJ6HL3dG46NaDDW0Pani0yiCzN43U04gv1UxcfbQ4M7-xl2NCyC6U0dP4i3mkga4c2b9orpAekV3BqtY14z7f4BEE1_v_fqHx5xDjz8XMjc_IVfms0wBYelK9Ghtc67ZiyGqGERlOyvYoGSAXWT8Mwn5ukUuN0gyQutDO8TMVFzPW-jOBeQUvLxEfI4ax3Y-c5wvDjwsbOTaKYDfY4wsyUwjM4L3XQP4ZzQv-BfS"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent p-12 flex flex-col justify-end">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-widest border-l-2 border-secondary pl-4">PROCESS 02</div>
+<h3 class="font-h2-subheading text-h2-subheading text-on-surface">Material Synthesis</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Shared Component: Footer -->
+<footer class="w-full mt-stack-lg bg-[#000000] border-t border-outline-variant/30 reveal">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-edge py-stack-md max-w-container-max mx-auto">
+<div class="font-display-hero text-h2-subheading text-on-surface mb-6 md:mb-0">
+                OBSIDIAN
+            </div>
+<div class="flex flex-wrap justify-center gap-6 mb-6 md:mb-0">
+<a class="font-body-meta text-body-meta text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-body-meta text-body-meta text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-body-meta text-body-meta text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Shipping</a>
+<a class="font-body-meta text-body-meta text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#">Contact</a>
+</div>
+<div class="font-body-meta text-body-meta text-on-surface-variant">
+                © 2024 OBSIDIAN LUXE. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script>
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.2
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .reveal-scale').forEach((element) => {
+        // Remove active class initially if not in viewport
+        if (!element.closest('#hero')) {
+             element.classList.remove('active');
+        }
+        observer.observe(element);
+    });
+
+    // Update active progress dot on scroll
+    const sections = document.querySelectorAll('.scroll-frame');
+    const dots = document.querySelectorAll('.progress-dot');
+
+    const progressObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const targetId = entry.target.id;
+                dots.forEach(dot => {
+                    if (dot.dataset.target === targetId) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => {
+        progressObserver.observe(section);
+    });
+</script>
+<style>
+        /* Hide scrollbar for gallery */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>
